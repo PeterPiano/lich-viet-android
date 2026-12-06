@@ -1,0 +1,8 @@
+{
+  "appId": "com.lichviet.vannien",
+  "appName": "Lịch Việt",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
