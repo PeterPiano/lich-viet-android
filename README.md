@@ -15,6 +15,6 @@
 ## Hướng dẫn xuất file `lich-viet.apk` tự động trên GitHub
 1. Giải nén file `lich-viet-android.zip`.
 2. Đăng nhập **GitHub.com** → bấm **+** → **New repository** (đặt tên ví dụ `lich-viet-android`) → **Create repository**.
-3. Đẩy toàn bộ các file và thư mục bên trong `lich-viet-android` (lưu ý **phải có cả thư mục ẩn `.github`**) lên nhánh `main` của kho vừa tạo.
+3. Đẩy toàn bộ các file và thư mục bên trong `lich-viet-android` (lưu ý **phải có cả thư mục ẩn `.github` và thư mục `assets`**) lên nhánh `main` của kho vừa tạo.
 4. Vào tab **Actions** trên GitHub, chờ 2–3 phút để tiến trình **Build Lich Viet APK** chạy xong (hiện dấu tích xanh ✅).
 5. Bấm vào tiến trình đó, kéo xuống mục **Artifacts**, tải **LichViet-APK** về giải nén lấy file `lich-viet.apk` và cài lên điện thoại Android.
