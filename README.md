@@ -18,3 +18,9 @@
 3. Đẩy toàn bộ các file và thư mục bên trong `lich-viet-android` (lưu ý **phải có cả thư mục ẩn `.github` và thư mục `assets`**) lên nhánh `main` của kho vừa tạo.
 4. Vào tab **Actions** trên GitHub, chờ 2–3 phút để tiến trình **Build Lich Viet APK** chạy xong (hiện dấu tích xanh ✅).
 5. Bấm vào tiến trình đó, kéo xuống mục **Artifacts**, tải **LichViet-APK** về giải nén lấy file `lich-viet.apk` và cài lên điện thoại Android.
+
+## Đưa Widget Lịch Việt (Dương & Âm Lịch) ra màn hình chính Android
+Sau khi cài đặt `lich-viet.apk` lên điện thoại:
+1. Chạm và giữ vào **vùng trống** trên màn hình chính điện thoại (Samsung / Android).
+2. Chọn mục **Widget** (Tiện ích) → tìm **Lịch Việt**.
+3. Nhấn **Thêm** (hoặc kéo thả ra màn hình chính). Ô lịch sẽ hiển thị đồng thời **Ngày Dương lịch, Thứ, Ngày/Tháng Âm lịch, Năm & Ngày Can Chi, Hoàng Đạo/Hắc Đạo** và tự động nhảy sang ngày mới lúc **00:00** mỗi đêm.
