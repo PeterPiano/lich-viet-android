@@ -29,8 +29,10 @@ jobs:
           npm install
           npx cap add android
 
-      - name: Tự động gắn Icon vào App Android
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'
+      - name: Tự động gắn Icon và Android Home Screen Widget
+        run: |
+          npx @capacitor/assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'
+          node scripts/setup-widget.mjs
 
       - name: Đồng bộ dữ liệu và biên dịch file APK
         run: |
