@@ -13,42 +13,84 @@ for (const d of [javaDir, layoutDir, xmlDir, drawableDir, valuesDir]) {
   fs.mkdirSync(d, { recursive: true });
 }
 
-// 1. Drawables cho khung Widget Lịch Việt truyền thống
+// 1. Drawables thẩm mỹ cao: nền kem ngà ấm áp hòa quyện hình nền, viền vàng nhạt tinh tế, thẻ âm lịch thanh thoát
 const widgetBgXml = `<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#FFFFFF" />
-    <corners android:radius="20dp" />
-    <stroke android:width="1.5dp" android:color="#E5E0D8" />
+    <gradient
+        android:startColor="#F7FFFDF9"
+        android:endColor="#F2FDF6EC"
+        android:angle="135" />
+    <corners android:radius="24dp" />
+    <stroke android:width="1dp" android:color="#40D97706" />
 </shape>
 `;
 
 const widgetHeaderBgXml = `<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <gradient
-        android:startColor="#B91C1C"
+        android:startColor="#C81E1E"
+        android:centerColor="#B91C1C"
         android:endColor="#881337"
         android:angle="0" />
     <corners
-        android:topLeftRadius="19dp"
-        android:topRightRadius="19dp"
+        android:topLeftRadius="23dp"
+        android:topRightRadius="23dp"
         android:bottomLeftRadius="0dp"
         android:bottomRightRadius="0dp" />
 </shape>
 `;
 
-const widgetLunarBadgeXml = `<?xml version="1.0" encoding="utf-8"?>
+const widgetGoldRibbonXml = `<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#FEF2F2" />
-    <corners android:radius="10dp" />
-    <stroke android:width="1dp" android:color="#FECACA" />
+    <gradient
+        android:startColor="#FDE047"
+        android:centerColor="#F59E0B"
+        android:endColor="#FDE047"
+        android:angle="0" />
+</shape>
+`;
+
+const widgetLunarCardXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:startColor="#FFF8F1"
+        android:endColor="#FEF2F2"
+        android:angle="90" />
+    <corners android:radius="16dp" />
+    <stroke android:width="1dp" android:color="#33B91C1C" />
+</shape>
+`;
+
+const widgetStatusPillGoodXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#DCFCE7" />
+    <corners android:radius="99dp" />
+</shape>
+`;
+
+const widgetStatusPillBadXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FEE2E2" />
+    <corners android:radius="99dp" />
+</shape>
+`;
+
+const widgetClockPillXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#33000000" />
+    <corners android:radius="99dp" />
 </shape>
 `;
 
 fs.writeFileSync(path.join(drawableDir, 'widget_lich_bg.xml'), widgetBgXml, 'utf8');
 fs.writeFileSync(path.join(drawableDir, 'widget_lich_header_bg.xml'), widgetHeaderBgXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_lunar_badge.xml'), widgetLunarBadgeXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_gold_ribbon.xml'), widgetGoldRibbonXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_lunar_card.xml'), widgetLunarCardXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_pill_good.xml'), widgetStatusPillGoodXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_pill_bad.xml'), widgetStatusPillBadXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_clock_pill.xml'), widgetClockPillXml, 'utf8');
 
-// 2. Layout XML cho Home Screen Widget (hiển thị cả Dương lịch & Âm lịch rõ nét)
+// 2. Layout XML cân đối, tinh tế, gọn gàng vừa khít ô 2x2 và 3x2/4x2 trên màn hình Samsung
 const widgetLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
@@ -57,17 +99,17 @@ const widgetLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
     android:orientation="vertical"
     android:background="@drawable/widget_lich_bg">
 
-    <!-- Thanh tiêu đề đỏ: Tháng Dương & Thứ -->
+    <!-- Thanh tiêu đề đỏ son + đồng hồ số nhỏ gọn -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/widget_lich_header_bg"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingLeft="12dp"
+        android:paddingLeft="14dp"
         android:paddingRight="12dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:paddingTop="7dp"
+        android:paddingBottom="7dp">
 
         <TextView
             android:id="@+id/tv_solar_month_year"
@@ -75,24 +117,37 @@ const widgetLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="THÁNG 12 • 2026"
-            android:textColor="#FFFFFF"
-            android:textSize="11sp"
+            android:textColor="#FFFBEB"
+            android:textSize="11.5sp"
             android:textStyle="bold"
+            android:letterSpacing="0.03"
             android:maxLines="1"
             android:ellipsize="end" />
 
-        <TextView
-            android:id="@+id/tv_weekday"
+        <TextClock
+            android:id="@+id/tc_live_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="THỨ HAI"
+            android:background="@drawable/widget_clock_pill"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:format24Hour="HH:mm"
+            android:format12Hour="hh:mm a"
+            android:timeZone="Asia/Ho_Chi_Minh"
             android:textColor="#FDE047"
             android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
+            android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Phần thân chính: Số ngày Dương lịch lớn + Khối Âm lịch -->
+    <!-- Đường chỉ vàng mảnh tạo điểm nhấn lịch blốc truyền thống -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@drawable/widget_gold_ribbon" />
+
+    <!-- Khu vực nội dung chính: Cột trái Dương lịch - Cột phải Âm lịch -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -101,24 +156,37 @@ const widgetLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
         android:gravity="center_vertical"
         android:paddingLeft="12dp"
         android:paddingRight="12dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:paddingTop="8dp"
+        android:paddingBottom="10dp">
 
-        <!-- Ngày Dương lịch -->
+        <!-- CỘT TRÁI: THỨ + SỐ NGÀY DƯƠNG + HOÀNG/HẮC ĐẠO -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="0.95"
             android:orientation="vertical"
             android:gravity="center">
 
             <TextView
+                android:id="@+id/tv_weekday"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="THỨ BA"
+                android:textColor="#991B1B"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.04"
+                android:maxLines="1" />
+
+            <TextView
                 android:id="@+id/tv_solar_day"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="14"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="2dp"
+                android:text="15"
                 android:textColor="#B91C1C"
-                android:textSize="40sp"
+                android:textSize="44sp"
                 android:textStyle="bold"
                 android:includeFontPadding="false" />
 
@@ -126,53 +194,60 @@ const widgetLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
                 android:id="@+id/tv_day_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:background="@drawable/widget_pill_good"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
                 android:text="Hoàng Đạo"
                 android:textColor="#15803D"
-                android:textSize="10sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:maxLines="1" />
         </LinearLayout>
 
-        <!-- Khối Âm lịch & Can Chi -->
+        <!-- CỘT PHẢI: THẺ ÂM LỊCH & CAN CHI -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.25"
+            android:layout_height="match_parent"
+            android:layout_weight="1.15"
             android:orientation="vertical"
-            android:background="@drawable/widget_lunar_badge"
-            android:paddingLeft="9dp"
-            android:paddingRight="9dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp">
+            android:gravity="center_vertical"
+            android:background="@drawable/widget_lunar_card"
+            android:paddingLeft="11dp"
+            android:paddingRight="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ÂM LỊCH"
-                android:textColor="#991B1B"
-                android:textSize="9sp"
-                android:textStyle="bold" />
+                android:text="🌙 ÂM LỊCH"
+                android:textColor="#B45309"
+                android:textSize="9.5sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.03" />
 
             <TextView
                 android:id="@+id/tv_lunar_day_month"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="06 / 11 ÂL"
+                android:layout_marginTop="2dp"
+                android:text="07 / 11"
                 android:textColor="#B91C1C"
-                android:textSize="16sp"
+                android:textSize="21sp"
                 android:textStyle="bold"
+                android:includeFontPadding="false"
                 android:maxLines="1" />
 
             <TextView
                 android:id="@+id/tv_lunar_year_canchi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
+                android:layout_marginTop="4dp"
                 android:text="Năm Bính Ngọ"
-                android:textColor="#334155"
-                android:textSize="10.5sp"
+                android:textColor="#1E293B"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:ellipsize="end" />
@@ -181,9 +256,10 @@ const widgetLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
                 android:id="@+id/tv_lunar_day_canchi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ngày Giáp Tý"
+                android:layout_marginTop="1dp"
+                android:text="Ngày Quý Hợi"
                 android:textColor="#64748B"
-                android:textSize="10sp"
+                android:textSize="10.5sp"
                 android:maxLines="1"
                 android:ellipsize="end" />
         </LinearLayout>
@@ -193,11 +269,11 @@ const widgetLayoutXml = `<?xml version="1.0" encoding="utf-8"?>
 
 fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget.xml'), widgetLayoutXml, 'utf8');
 
-// 3. AppWidgetProviderInfo XML
+// 3. AppWidgetProviderInfo XML — chỉnh kích thước mặc định 3x2 gọn đẹp, cân đối hơn trên Samsung One UI
 const widgetInfoXml = `<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="180dp"
-    android:minHeight="90dp"
+    android:minWidth="210dp"
+    android:minHeight="110dp"
     android:targetCellWidth="3"
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
@@ -209,18 +285,17 @@ const widgetInfoXml = `<?xml version="1.0" encoding="utf-8"?>
 
 fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_info.xml'), widgetInfoXml, 'utf8');
 
-// Thêm chuỗi mô tả widget vào strings.xml
 const stringsXmlPath = path.join(valuesDir, 'strings.xml');
 let stringsXml = fs.readFileSync(stringsXmlPath, 'utf8');
 if (!stringsXml.includes('widget_description')) {
   stringsXml = stringsXml.replace(
     '</resources>',
-    '    <string name="widget_description">Lịch Việt Vạn Niên — Hiển thị ngày Dương lịch và Âm lịch tự động cập nhật mỗi ngày</string>\n</resources>'
+    '    <string name="widget_description">Lịch Việt Vạn Niên — Hiển thị ngày Dương lịch, Âm lịch &amp; giờ tự động cập nhật</string>\n</resources>'
   );
   fs.writeFileSync(stringsXmlPath, stringsXml, 'utf8');
 }
 
-// 4. Thuật toán Lịch Âm Việt Nam (UTC+7) & Can Chi viết bằng Java thuần trong Android
+// 4. Thuật toán Lịch Âm Việt Nam (UTC+7)
 const lunarCalcJava = `package com.lichviet.vannien;
 
 import java.util.Calendar;
@@ -233,18 +308,18 @@ public class VietnameseLunarCalc {
 
     private static final int[][] HOANG_DAO_BY_MONTH = {
         {},
-        {0, 1, 4, 5, 7, 10}, // Tháng 1
-        {2, 3, 6, 7, 9, 0},  // Tháng 2
-        {4, 5, 8, 9, 11, 2}, // Tháng 3
-        {6, 7, 10, 11, 1, 4},// Tháng 4
-        {8, 9, 0, 1, 3, 6},  // Tháng 5
-        {10, 11, 2, 3, 5, 8},// Tháng 6
-        {0, 1, 4, 5, 7, 10}, // Tháng 7
-        {2, 3, 6, 7, 9, 0},  // Tháng 8
-        {4, 5, 8, 9, 11, 2}, // Tháng 9
-        {6, 7, 10, 11, 1, 4},// Tháng 10
-        {8, 9, 0, 1, 3, 6},  // Tháng 11
-        {10, 11, 2, 3, 5, 8} // Tháng 12
+        {0, 1, 4, 5, 7, 10},
+        {2, 3, 6, 7, 9, 0},
+        {4, 5, 8, 9, 11, 2},
+        {6, 7, 10, 11, 1, 4},
+        {8, 9, 0, 1, 3, 6},
+        {10, 11, 2, 3, 5, 8},
+        {0, 1, 4, 5, 7, 10},
+        {2, 3, 6, 7, 9, 0},
+        {4, 5, 8, 9, 11, 2},
+        {6, 7, 10, 11, 1, 4},
+        {8, 9, 0, 1, 3, 6},
+        {10, 11, 2, 3, 5, 8}
     };
 
     public static class DayInfo {
@@ -342,7 +417,7 @@ public class VietnameseLunarCalc {
         int dd = cal.get(Calendar.DAY_OF_MONTH);
         int mm = cal.get(Calendar.MONTH) + 1;
         int yy = cal.get(Calendar.YEAR);
-        int dow = cal.get(Calendar.DAY_OF_WEEK); // 1=Sun ... 7=Sat
+        int dow = cal.get(Calendar.DAY_OF_WEEK);
 
         double timeZone = 7.0;
         int dayNumber = jdFromDate(dd, mm, yy);
@@ -412,7 +487,7 @@ public class VietnameseLunarCalc {
 
 fs.writeFileSync(path.join(javaDir, 'VietnameseLunarCalc.java'), lunarCalcJava, 'utf8');
 
-// 5. LichVietWidgetProvider.java — tự động cập nhật đúng 00:00 mỗi đêm, khi đổi ngày/múi giờ, khi mở khóa & bấm mở app
+// 5. LichVietWidgetProvider.java
 const widgetProviderJava = `package com.lichviet.vannien;
 
 import android.app.AlarmManager;
@@ -488,20 +563,21 @@ public class LichVietWidgetProvider extends AppWidgetProvider {
         if (info.isHoangDao) {
             views.setTextViewText(R.id.tv_day_status, "✨ Hoàng Đạo");
             views.setTextColor(R.id.tv_day_status, Color.parseColor("#15803D"));
+            views.setInt(R.id.tv_day_status, "setBackgroundResource", R.drawable.widget_pill_good);
         } else {
-            views.setTextViewText(R.id.tv_day_status, "Ngày Hắc Đạo");
-            views.setTextColor(R.id.tv_day_status, Color.parseColor("#64748B"));
+            views.setTextViewText(R.id.tv_day_status, "Hắc Đạo");
+            views.setTextColor(R.id.tv_day_status, Color.parseColor("#B91C1C"));
+            views.setInt(R.id.tv_day_status, "setBackgroundResource", R.drawable.widget_pill_bad);
         }
 
         String leapSuffix = info.isLeap ? "N" : "";
         views.setTextViewText(
             R.id.tv_lunar_day_month,
-            String.format(Locale.US, "%02d / %02d%s ÂL", info.lunarDay, info.lunarMonth, leapSuffix)
+            String.format(Locale.US, "%02d / %02d%s", info.lunarDay, info.lunarMonth, leapSuffix)
         );
         views.setTextViewText(R.id.tv_lunar_year_canchi, info.yearCanChi);
         views.setTextViewText(R.id.tv_lunar_day_canchi, info.dayCanChi);
 
-        // Chạm vào Widget để mở thẳng ứng dụng Lịch Việt
         Intent launchIntent = new Intent(context, MainActivity.class);
         launchIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;
@@ -547,7 +623,7 @@ public class LichVietWidgetProvider extends AppWidgetProvider {
 
 fs.writeFileSync(path.join(javaDir, 'LichVietWidgetProvider.java'), widgetProviderJava, 'utf8');
 
-// 6. Đăng ký Widget Receiver vào AndroidManifest.xml
+// 6. AndroidManifest.xml
 const manifestPath = path.join(androidMain, 'AndroidManifest.xml');
 let manifest = fs.readFileSync(manifestPath, 'utf8');
 
@@ -583,6 +659,7 @@ if (!manifest.includes('LichVietWidgetProvider')) {
 }
 
 fs.writeFileSync(manifestPath, manifest, 'utf8');
+
 const mainActPath = path.join(javaDir, 'MainActivity.java');
 if (fs.existsSync(mainActPath)) {
   let mainAct = fs.readFileSync(mainActPath, 'utf8');
@@ -600,4 +677,4 @@ if (fs.existsSync(mainActPath)) {
     fs.writeFileSync(mainActPath, mainAct, 'utf8');
   }
 }
-console.log('✅ Đã tích hợp thành công Android Home Screen Widget (Dương lịch + Âm lịch)!');
+console.log('✅ Đã cập nhật Widget Lịch Việt giao diện mới tinh tế & hài hòa!');
