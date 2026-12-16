@@ -14,564 +14,58 @@ for (const d of [javaDir, layoutDir, xmlDir, drawableDir, valuesDir]) {
 }
 
 // =========================================================================
-// 1. DRAWABLES CHO TỔNG CỘNG 5 STYLE WIDGET ĐỂ NGƯỜI DÙNG CHỌN TRÊN ANDROID
+// 1. DRAWABLES TRONG SUỐT & HIỆU ỨNG PHÁT SÁNG MỀM CHO CẢ 5 STYLE
 // =========================================================================
-
-// Style 1 (Có sẵn từ v5): Kính tối bán trong suốt + Danh ngôn & Can Chi
-const widgetGlassBgXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#6E141820" />
-    <corners android:radius="18dp" />
-    <stroke android:width="1dp" android:color="#2EFFFFFF" />
-</shape>
-`;
-
-const widgetDividerXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#33FFFFFF" />
-</shape>
-`;
-
-// Style 2: Blốc Lịch Truyền Thống (Tờ lịch đỏ vàng cổ điển, kem ngà sang trọng)
-const blocTradBgXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient
-        android:startColor="#FFFDF9"
-        android:endColor="#FDF3E7"
-        android:angle="135" />
-    <corners android:radius="20dp" />
-    <stroke android:width="1.5dp" android:color="#D97706" />
-</shape>
-`;
-
-const blocTradHeaderXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient
-        android:startColor="#C81E1E"
-        android:endColor="#881337"
-        android:angle="0" />
-    <corners
-        android:topLeftRadius="18dp"
-        android:topRightRadius="18dp"
-        android:bottomLeftRadius="0dp"
-        android:bottomRightRadius="0dp" />
-</shape>
-`;
-
-const blocTradFooterXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#FEF2F2" />
-    <corners
-        android:topLeftRadius="0dp"
-        android:topRightRadius="0dp"
-        android:bottomLeftRadius="18dp"
-        android:bottomRightRadius="18dp" />
-</shape>
-`;
-
-// Style 3: Kính Sáng Thanh Lịch (Light Frosted Glass — nền trắng sương mờ, chữ đậm sắc nét)
-const lightFrostedBgXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient
-        android:startColor="#D9FFFFFF"
-        android:endColor="#C8F1F5F9"
-        android:angle="135" />
-    <corners android:radius="22dp" />
-    <stroke android:width="1dp" android:color="#80FFFFFF" />
-</shape>
-`;
-
-const lightPillLunarXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#FEE2E2" />
-    <corners android:radius="99dp" />
-</shape>
-`;
-
-// Style 4: Sơn Mài Đỏ Vàng Tết & Lễ Hội (Imperial Red & Gold Lacquer)
-const imperialRedBgXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient
-        android:startColor="#991B1B"
-        android:centerColor="#7F1D1D"
-        android:endColor="#450A0A"
-        android:angle="135" />
-    <corners android:radius="22dp" />
-    <stroke android:width="1.5dp" android:color="#FBBF24" />
-</shape>
-`;
-
-const imperialGoldBadgeXml = `<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#26FACC15" />
-    <corners android:radius="12dp" />
-    <stroke android:width="1dp" android:color="#66FACC15" />
-</shape>
-`;
-
-// Style 5: Tối Giản Trong Suốt Hoàn Toàn (Pure Transparent Minimalist — không khung nền, chỉ chữ nổi đổ bóng)
 const pureTransparentBgXml = `<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="#00000000" />
 </shape>
 `;
 
-fs.writeFileSync(path.join(drawableDir, 'widget_glass_bg.xml'), widgetGlassBgXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_v_divider.xml'), widgetDividerXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_bloc_trad_bg.xml'), blocTradBgXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_bloc_trad_header.xml'), blocTradHeaderXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_bloc_trad_footer.xml'), blocTradFooterXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_light_frosted_bg.xml'), lightFrostedBgXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_light_pill_lunar.xml'), lightPillLunarXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_imperial_red_bg.xml'), imperialRedBgXml, 'utf8');
-fs.writeFileSync(path.join(drawableDir, 'widget_imperial_gold_badge.xml'), imperialGoldBadgeXml, 'utf8');
+const glowLineGoldXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:startColor="#00FACC15"
+        android:centerColor="#CCFACC15"
+        android:endColor="#00FACC15"
+        android:angle="0" />
+    <corners android:radius="99dp" />
+</shape>
+`;
+
+const glowLineCyanXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:startColor="#0038BDF8"
+        android:centerColor="#CC38BDF8"
+        android:endColor="#0038BDF8"
+        android:angle="0" />
+    <corners android:radius="99dp" />
+</shape>
+`;
+
+const vGlowDividerXml = `<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:startColor="#00FFFFFF"
+        android:centerColor="#B3FFFFFF"
+        android:endColor="#00FFFFFF"
+        android:angle="90" />
+    <corners android:radius="99dp" />
+</shape>
+`;
+
 fs.writeFileSync(path.join(drawableDir, 'widget_pure_transparent_bg.xml'), pureTransparentBgXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_glow_line_gold.xml'), glowLineGoldXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_glow_line_cyan.xml'), glowLineCyanXml, 'utf8');
+fs.writeFileSync(path.join(drawableDir, 'widget_v_glow_divider.xml'), vGlowDividerXml, 'utf8');
 
 // =========================================================================
-// 2. LAYOUT XML CHO 5 KIỂU WIDGET
+// 2. LAYOUT XML — CẢ 5 STYLE ĐỀU DÙNG MẪU NỀN TRONG SUỐT ĐẸP NHẤT + HIỆU ỨNG RIÊNG
 // =========================================================================
 
-// STYLE 1: Kính Tối Trong Suốt + Danh Ngôn (Mẫu gốc v5)
-const layoutStyle1Glass = `<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:background="@drawable/widget_glass_bg"
-    android:paddingLeft="12dp"
-    android:paddingRight="12dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
-
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minWidth="86dp"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:paddingRight="10dp">
-
-        <TextView
-            android:id="@+id/tv_weekday"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="THỨ TƯ"
-            android:textColor="#4ADE80"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:shadowColor="#B3000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/tv_solar_day_month"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="1dp"
-            android:text="16 - 12"
-            android:textColor="#FFFFFF"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:shadowColor="#B3000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="3"
-            android:includeFontPadding="false"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/tv_lunar_day_month"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="8 - 11"
-            android:textColor="#FDE047"
-            android:textSize="15.5sp"
-            android:textStyle="bold"
-            android:shadowColor="#B3000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:includeFontPadding="false"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/tv_solar_year"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="2026"
-            android:textColor="#4ADE80"
-            android:textSize="13.5sp"
-            android:textStyle="bold"
-            android:shadowColor="#B3000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="2"
-            android:includeFontPadding="false"
-            android:maxLines="1" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="1dp"
-        android:layout_height="match_parent"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="4dp"
-        android:background="@drawable/widget_v_divider" />
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:paddingLeft="11dp">
-
-        <TextView
-            android:id="@+id/tv_daily_quote"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="“Uống nước nhớ nguồn, ăn quả nhớ kẻ trồng cây.”"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="italic"
-            android:lineSpacingMultiplier="1.15"
-            android:shadowColor="#CC000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="3"
-            android:maxLines="3"
-            android:ellipsize="end" />
-
-        <TextView
-            android:id="@+id/tv_main_highlight"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:gravity="center_horizontal"
-            android:text="NGÀY HOÀNG ĐẠO (TỐT)"
-            android:textColor="#FACC15"
-            android:textSize="11.5sp"
-            android:textStyle="bold"
-            android:shadowColor="#CC000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="3"
-            android:maxLines="1"
-            android:ellipsize="end" />
-
-        <TextView
-            android:id="@+id/tv_canchi_detail"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:gravity="center_horizontal"
-            android:text="Ngày Giáp Tý • Tháng Canh Tý • Năm Bính Ngọ"
-            android:textColor="#F8FAFC"
-            android:textSize="11sp"
-            android:shadowColor="#CC000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="3"
-            android:maxLines="1"
-            android:ellipsize="end" />
-    </LinearLayout>
-</LinearLayout>
-`;
-
-// STYLE 2: Tờ Lịch Blốc Truyền Thống (2x2 gọn gàng — Tờ lịch treo tường đỏ kem)
-const layoutStyle2Bloc = `<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@drawable/widget_bloc_trad_bg">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/widget_bloc_trad_header"
-        android:gravity="center"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp">
-
-        <TextView
-            android:id="@+id/tv_bloc_month_year"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="THÁNG 12 • 2026"
-            android:textColor="#FDE047"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp">
-
-        <TextView
-            android:id="@+id/tv_bloc_solar_day"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="16"
-            android:textColor="#B91C1C"
-            android:textSize="44sp"
-            android:textStyle="bold"
-            android:includeFontPadding="false"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/tv_bloc_weekday"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="THỨ TƯ"
-            android:textColor="#1E293B"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/widget_bloc_trad_footer"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingTop="5dp"
-        android:paddingBottom="6dp"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp">
-
-        <TextView
-            android:id="@+id/tv_bloc_lunar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="08/11 ÂL • Giáp Tý"
-            android:textColor="#991B1B"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
-    </LinearLayout>
-</LinearLayout>
-`;
-
-// STYLE 3: Kính Sáng Thanh Lịch + Đồng Hồ (Light Frosted Glass — hiện đại kiểu One UI / iOS)
-const layoutStyle3LightGlass = `<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:background="@drawable/widget_light_frosted_bg"
-    android:paddingLeft="14dp"
-    android:paddingRight="14dp"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
-
-    <!-- Cột trái: Giờ trực tiếp + Ngày Dương -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1.15"
-        android:orientation="vertical">
-
-        <TextClock
-            android:id="@+id/tc_light_clock"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:format24Hour="HH:mm"
-            android:format12Hour="hh:mm"
-            android:timeZone="Asia/Ho_Chi_Minh"
-            android:text="04:17"
-            android:textColor="#0F172A"
-            android:textSize="32sp"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
-
-        <TextView
-            android:id="@+id/tv_light_solar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Thứ Tư, 16/12/2026"
-            android:textColor="#334155"
-            android:textSize="12.5sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
-    </LinearLayout>
-
-    <!-- Cột phải: Viên thuốc Âm lịch + Can Chi -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="end">
-
-        <TextView
-            android:id="@+id/tv_light_lunar_pill"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/widget_light_pill_lunar"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
-            android:text="🌙 08/11 Âm lịch"
-            android:textColor="#B91C1C"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/tv_light_canchi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Giáp Tý • Bính Ngọ"
-            android:textColor="#475569"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/tv_light_status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="✨ Ngày Hoàng Đạo"
-            android:textColor="#15803D"
-            android:textSize="10.5sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-    </LinearLayout>
-</LinearLayout>
-`;
-
-// STYLE 4: Sơn Mài Đỏ Vàng Tết & Lễ Hội (Imperial Red & Gold)
-const layoutStyle4Imperial = `<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:background="@drawable/widget_imperial_red_bg"
-    android:paddingLeft="14dp"
-    android:paddingRight="14dp"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
-
-    <!-- Cột trái: Số ngày vàng kim nổi bật -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minWidth="84dp"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingRight="12dp">
-
-        <TextView
-            android:id="@+id/tv_imp_month"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="THÁNG 12"
-            android:textColor="#FDE047"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-
-        <TextView
-            android:id="@+id/tv_imp_day"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="16"
-            android:textColor="#FACC15"
-            android:textSize="42sp"
-            android:textStyle="bold"
-            android:includeFontPadding="false"
-            android:shadowColor="#80000000"
-            android:shadowDx="0"
-            android:shadowDy="2"
-            android:shadowRadius="4" />
-
-        <TextView
-            android:id="@+id/tv_imp_weekday"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="THỨ TƯ"
-            android:textColor="#FFFBEB"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1" />
-    </LinearLayout>
-
-    <!-- Khung viền vàng bên phải: Âm lịch, Can Chi & Ngày Lễ -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:background="@drawable/widget_imperial_gold_badge"
-        android:paddingLeft="11dp"
-        android:paddingRight="11dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
-
-        <TextView
-            android:id="@+id/tv_imp_lunar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🏮 Mùng 08 Tháng 11 ÂL"
-            android:textColor="#FDE047"
-            android:textSize="13.5sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
-
-        <TextView
-            android:id="@+id/tv_imp_canchi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:text="Ngày Giáp Tý • Năm Bính Ngọ"
-            android:textColor="#FEF3C7"
-            android:textSize="11.5sp"
-            android:maxLines="1"
-            android:ellipsize="end" />
-
-        <TextView
-            android:id="@+id/tv_imp_event"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:text="✨ Ngày Hoàng Đạo (Tốt)"
-            android:textColor="#FFFFFF"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
-    </LinearLayout>
-</LinearLayout>
-`;
-
-// STYLE 5: Tối Giản Trong Suốt Hoàn Toàn (Pure Transparent — không hộp nền, hòa thẳng vào ảnh nền điện thoại)
-const layoutStyle5Minimal = `<?xml version="1.0" encoding="utf-8"?>
+// STYLE 1: Trong Suốt Chuẩn Cân Giữa (Trắng & Vàng Sáng — Đổ bóng sắc nét)
+const layoutStyle1 = `<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -581,28 +75,50 @@ const layoutStyle5Minimal = `<?xml version="1.0" encoding="utf-8"?>
     android:background="@drawable/widget_pure_transparent_bg"
     android:paddingLeft="10dp"
     android:paddingRight="10dp"
-    android:paddingTop="6dp"
-    android:paddingBottom="6dp">
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
 
-    <TextClock
-        android:id="@+id/tc_min_clock"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:format24Hour="HH:mm"
-        android:format12Hour="hh:mm"
-        android:timeZone="Asia/Ho_Chi_Minh"
-        android:text="04:17"
-        android:textColor="#FFFFFF"
-        android:textSize="38sp"
-        android:textStyle="bold"
-        android:includeFontPadding="false"
-        android:shadowColor="#E6000000"
-        android:shadowDx="0"
-        android:shadowDy="2"
-        android:shadowRadius="5" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextClock
+            android:id="@+id/tc_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="HH:mm"
+            android:format12Hour="hh:mm"
+            android:timeZone="Asia/Ho_Chi_Minh"
+            android:text="17:59"
+            android:textColor="#FFFFFF"
+            android:textSize="39sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6" />
+
+        <TextView
+            android:id="@+id/tv_temp_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:text="⛅ 32°C"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6" />
+    </LinearLayout>
 
     <TextView
-        android:id="@+id/tv_min_solar"
+        android:id="@+id/tv_solar_line"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
@@ -618,7 +134,7 @@ const layoutStyle5Minimal = `<?xml version="1.0" encoding="utf-8"?>
         android:maxLines="1" />
 
     <TextView
-        android:id="@+id/tv_min_lunar"
+        android:id="@+id/tv_lunar_line"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
@@ -632,106 +148,760 @@ const layoutStyle5Minimal = `<?xml version="1.0" encoding="utf-8"?>
         android:shadowRadius="4"
         android:maxLines="1"
         android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/tv_weather_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="📍 Đang cập nhật thời tiết..."
+        android:textColor="#E0F2FE"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="4"
+        android:maxLines="1"
+        android:ellipsize="end" />
 </LinearLayout>
 `;
 
-fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget.xml'), layoutStyle1Glass, 'utf8');
-fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_bloc.xml'), layoutStyle2Bloc, 'utf8');
-fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_light.xml'), layoutStyle3LightGlass, 'utf8');
-fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_imperial.xml'), layoutStyle4Imperial, 'utf8');
-fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_minimal.xml'), layoutStyle5Minimal, 'utf8');
+// STYLE 2: Trong Suốt Ánh Vàng Kim (Gold Glow — Sang trọng, hợp ảnh Tết/áo dài đỏ)
+const layoutStyle2Gold = `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/widget_pure_transparent_bg"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextClock
+            android:id="@+id/tc_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="HH:mm"
+            android:format12Hour="hh:mm"
+            android:timeZone="Asia/Ho_Chi_Minh"
+            android:text="17:59"
+            android:textColor="#FEF08A"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#D978350F"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="8" />
+
+        <TextView
+            android:id="@+id/tv_temp_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:text="⛅ 32°C"
+            android:textColor="#FDE047"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#D978350F"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="7" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="160dp"
+        android:layout_height="1.5dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/widget_glow_line_gold" />
+
+    <TextView
+        android:id="@+id/tv_solar_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="THỨ TƯ, 16 THÁNG 12, 2026"
+        android:textColor="#FFFBEB"
+        android:textSize="12.5sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        android:shadowColor="#E6451A03"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="5"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/tv_lunar_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Âm lịch: 08/11 (Giáp Tý) • Hoàng Đạo"
+        android:textColor="#FACC15"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:shadowColor="#E6451A03"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="5"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/tv_weather_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="📍 Đang cập nhật thời tiết..."
+        android:textColor="#FEF3C7"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        android:shadowColor="#E6451A03"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="5"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>
+`;
+
+// STYLE 3: Trong Suốt Neon Xanh Ngọc (Cyan Glow — Ánh sáng hiện đại, nổi bật trên mọi nền)
+const layoutStyle3Cyan = `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/widget_pure_transparent_bg"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextClock
+            android:id="@+id/tc_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="HH:mm"
+            android:format12Hour="hh:mm"
+            android:timeZone="Asia/Ho_Chi_Minh"
+            android:text="17:59"
+            android:textColor="#FFFFFF"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#E60284C7"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="10" />
+
+        <TextView
+            android:id="@+id/tv_temp_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:text="⛅ 32°C"
+            android:textColor="#7DD3FC"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#E60369A1"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="8" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="160dp"
+        android:layout_height="1.5dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/widget_glow_line_cyan" />
+
+    <TextView
+        android:id="@+id/tv_solar_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="THỨ TƯ, 16 THÁNG 12, 2026"
+        android:textColor="#F0F9FF"
+        android:textSize="12.5sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        android:shadowColor="#E60C4A6E"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="6"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/tv_lunar_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Âm lịch: 08/11 (Giáp Tý) • Hoàng Đạo"
+        android:textColor="#38BDF8"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="5"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/tv_weather_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="📍 Đang cập nhật thời tiết..."
+        android:textColor="#E0F2FE"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="5"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>
+`;
+
+// STYLE 4: Trong Suốt 2 Cột Gọn Ngang (Split Transparent — Đồng hồ & Nhiệt độ trái, Lịch & Thời tiết phải)
+const layoutStyle4Split = `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_pure_transparent_bg"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <!-- Cột trái: Đồng hồ + Nhiệt độ -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingRight="11dp">
+
+        <TextClock
+            android:id="@+id/tc_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="HH:mm"
+            android:format12Hour="hh:mm"
+            android:timeZone="Asia/Ho_Chi_Minh"
+            android:text="17:59"
+            android:textColor="#FFFFFF"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6" />
+
+        <TextView
+            android:id="@+id/tv_temp_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="⛅ 32°C"
+            android:textColor="#E0F2FE"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="5" />
+    </LinearLayout>
+
+    <!-- Đường sáng dọc mảnh ngăn cách -->
+    <LinearLayout
+        android:layout_width="1.5dp"
+        android:layout_height="54dp"
+        android:background="@drawable/widget_v_glow_divider" />
+
+    <!-- Cột phải: Dương lịch, Âm lịch, Thời tiết -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingLeft="11dp">
+
+        <TextView
+            android:id="@+id/tv_solar_line"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="THỨ TƯ, 16/12/2026"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="5"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/tv_lunar_line"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="Âm: 08/11 (Giáp Tý) • Hoàng Đạo"
+            android:textColor="#FDE047"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="5"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/tv_weather_detail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="📍 Đang cập nhật thời tiết..."
+            android:textColor="#BAE6FD"
+            android:textSize="11.5sp"
+            android:textStyle="bold"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="5"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+</LinearLayout>
+`;
+
+// STYLE 5: Trong Suốt Kèm Câu Danh Ngôn Việt Nam (Transparent + Quote)
+const layoutStyle5Quote = `<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/widget_pure_transparent_bg"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextClock
+            android:id="@+id/tc_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="HH:mm"
+            android:format12Hour="hh:mm"
+            android:timeZone="Asia/Ho_Chi_Minh"
+            android:text="17:59"
+            android:textColor="#FFFFFF"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6" />
+
+        <TextView
+            android:id="@+id/tv_temp_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:text="⛅ 32°C"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:shadowColor="#E6000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_solar_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="THỨ TƯ, 16 THÁNG 12, 2026"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.04"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="4"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/tv_lunar_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Âm lịch: 08/11 (Giáp Tý) • Hoàng Đạo"
+        android:textColor="#FDE047"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="4"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/tv_weather_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1dp"
+        android:text="📍 Đang cập nhật thời tiết..."
+        android:textColor="#E0F2FE"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="4"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/tv_quote_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:gravity="center"
+        android:text="“Uống nước nhớ nguồn, ăn quả nhớ kẻ trồng cây.”"
+        android:textColor="#F8FAFC"
+        android:textSize="11sp"
+        android:textStyle="italic"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="4"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>
+`;
+
+fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget.xml'), layoutStyle1, 'utf8');
+fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_bloc.xml'), layoutStyle2Gold, 'utf8');
+fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_light.xml'), layoutStyle3Cyan, 'utf8');
+fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_imperial.xml'), layoutStyle4Split, 'utf8');
+fs.writeFileSync(path.join(layoutDir, 'lich_viet_widget_minimal.xml'), layoutStyle5Quote, 'utf8');
 
 // =========================================================================
-// 3. APPWIDGET PROVIDER INFO XML CHO CẢ 5 STYLE
+// 3. APPWIDGET PROVIDER INFO XML CHO CẢ 5 STYLE TRONG SUỐT
 // =========================================================================
-const infoStyle1 = `<?xml version="1.0" encoding="utf-8"?>
+const makeInfoXml = (layoutName, descKey, minH) => `<?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="260dp"
-    android:minHeight="84dp"
+    android:minWidth="250dp"
+    android:minHeight="${minH}dp"
     android:targetCellWidth="4"
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/lich_viet_widget"
+    android:initialLayout="@layout/${layoutName}"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
-    android:description="@string/widget_desc_1" />
+    android:description="@string/${descKey}" />
 `;
 
-const infoStyle2 = `<?xml version="1.0" encoding="utf-8"?>
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="120dp"
-    android:minHeight="120dp"
-    android:targetCellWidth="2"
-    android:targetCellHeight="2"
-    android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/lich_viet_widget_bloc"
-    android:resizeMode="horizontal|vertical"
-    android:widgetCategory="home_screen"
-    android:description="@string/widget_desc_2" />
-`;
-
-const infoStyle3 = `<?xml version="1.0" encoding="utf-8"?>
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="250dp"
-    android:minHeight="80dp"
-    android:targetCellWidth="4"
-    android:targetCellHeight="1"
-    android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/lich_viet_widget_light"
-    android:resizeMode="horizontal|vertical"
-    android:widgetCategory="home_screen"
-    android:description="@string/widget_desc_3" />
-`;
-
-const infoStyle4 = `<?xml version="1.0" encoding="utf-8"?>
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="250dp"
-    android:minHeight="84dp"
-    android:targetCellWidth="4"
-    android:targetCellHeight="2"
-    android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/lich_viet_widget_imperial"
-    android:resizeMode="horizontal|vertical"
-    android:widgetCategory="home_screen"
-    android:description="@string/widget_desc_4" />
-`;
-
-const infoStyle5 = `<?xml version="1.0" encoding="utf-8"?>
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="250dp"
-    android:minHeight="80dp"
-    android:targetCellWidth="4"
-    android:targetCellHeight="1"
-    android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/lich_viet_widget_minimal"
-    android:resizeMode="horizontal|vertical"
-    android:widgetCategory="home_screen"
-    android:description="@string/widget_desc_5" />
-`;
-
-fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_info.xml'), infoStyle1, 'utf8');
-fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_bloc_info.xml'), infoStyle2, 'utf8');
-fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_light_info.xml'), infoStyle3, 'utf8');
-fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_imperial_info.xml'), infoStyle4, 'utf8');
-fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_minimal_info.xml'), infoStyle5, 'utf8');
+fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_info.xml'), makeInfoXml('lich_viet_widget', 'widget_desc_1', 96), 'utf8');
+fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_bloc_info.xml'), makeInfoXml('lich_viet_widget_bloc', 'widget_desc_2', 100), 'utf8');
+fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_light_info.xml'), makeInfoXml('lich_viet_widget_light', 'widget_desc_3', 100), 'utf8');
+fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_imperial_info.xml'), makeInfoXml('lich_viet_widget_imperial', 'widget_desc_4', 82), 'utf8');
+fs.writeFileSync(path.join(xmlDir, 'lich_viet_widget_minimal_info.xml'), makeInfoXml('lich_viet_widget_minimal', 'widget_desc_5', 110), 'utf8');
 
 const stringsXmlPath = path.join(valuesDir, 'strings.xml');
 let stringsXml = fs.readFileSync(stringsXmlPath, 'utf8');
 if (!stringsXml.includes('widget_desc_1')) {
   stringsXml = stringsXml.replace(
     '</resources>',
-    `    <string name="widget_desc_1">Kiểu 1: Kính Tối Trong Suốt — Ngày Dương/Âm, Danh ngôn &amp; Can Chi</string>
-    <string name="widget_desc_2">Kiểu 2: Lịch Blốc Truyền Thống (2x2) — Tờ lịch đỏ kem nhỏ gọn</string>
-    <string name="widget_desc_3">Kiểu 3: Kính Sáng Hiện Đại — Đồng hồ giờ thực tế, Dương &amp; Âm lịch</string>
-    <string name="widget_desc_4">Kiểu 4: Sơn Mài Đỏ Vàng Tết — Nổi bật ngày Âm, Lễ Tết &amp; Hoàng Đạo</string>
-    <string name="widget_desc_5">Kiểu 5: Tối Giản Trong Suốt Hoàn Toàn — Không khung nền, hòa ảnh nền</string>
+    `    <string name="widget_desc_1">Kiểu 1: Trong Suốt Chuẩn — Trắng &amp; Vàng Sáng (4x2)</string>
+    <string name="widget_desc_2">Kiểu 2: Trong Suốt Ánh Vàng Kim — Hiệu ứng Gold Glow (4x2)</string>
+    <string name="widget_desc_3">Kiểu 3: Trong Suốt Neon Xanh Ngọc — Hiệu ứng Cyan Glow (4x2)</string>
+    <string name="widget_desc_4">Kiểu 4: Trong Suốt 2 Cột Gọn Ngang — Thanh ánh sáng dọc (4x1)</string>
+    <string name="widget_desc_5">Kiểu 5: Trong Suốt Kèm Câu Danh Ngôn Việt Nam (4x2)</string>
 </resources>`
   );
   fs.writeFileSync(stringsXmlPath, stringsXml, 'utf8');
 }
 
 // =========================================================================
-// 4. THUẬT TOÁN LỊCH ÂM VIỆT NAM (UTC+7)
+// 4 & 5. WEATHERHELPER.JAVA + VIETNAMESELUNARCALC.JAVA
+// =========================================================================
+const weatherHelperJava = `package com.lichviet.vannien;
+
+import android.Manifest;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.location.Address;
+import android.location.Geocoder;
+import android.location.Location;
+import android.location.LocationManager;
+
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class WeatherHelper {
+    private static final String PREFS = "lichviet_weather_prefs";
+    private static final long CACHE_TTL_MS = 20 * 60 * 1000L; // Cập nhật lại mỗi 20 phút
+    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
+    private static volatile boolean isFetching = false;
+
+    public static class WeatherData {
+        public String icon;
+        public String tempText;     // VD: "32°C"
+        public String shortTemp;    // VD: "32°"
+        public String condition;    // VD: "Ít mây"
+        public String locationName; // VD: "Ngọc Định" / "Định Quán"
+        public int humidity;
+        public long updatedAt;
+
+        public String getCompactLine() {
+            if (tempText == null || tempText.isEmpty()) {
+                return "⛅ Đang cập nhật thời tiết...";
+            }
+            String loc = (locationName != null && !locationName.isEmpty()) ? (" • " + locationName) : "";
+            return icon + " " + tempText + " • " + condition + loc;
+        }
+
+        public String getDetailWithHumidity() {
+            if (tempText == null || tempText.isEmpty()) {
+                return "📍 Đang cập nhật thời tiết...";
+            }
+            String loc = (locationName != null && !locationName.isEmpty()) ? ("📍 " + locationName + " • ") : "";
+            String hum = humidity > 0 ? (" • 💧" + humidity + "%") : "";
+            return loc + condition + hum;
+        }
+    }
+
+    public static WeatherData getCached(Context context) {
+        SharedPreferences sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        WeatherData d = new WeatherData();
+        d.icon = sp.getString("icon", "⛅");
+        d.tempText = sp.getString("tempText", "");
+        d.shortTemp = sp.getString("shortTemp", "--°");
+        d.condition = sp.getString("condition", "Đang tải...");
+        d.locationName = sp.getString("locationName", "");
+        d.humidity = sp.getInt("humidity", 0);
+        d.updatedAt = sp.getLong("updatedAt", 0L);
+        return d;
+    }
+
+    public static void refreshWeatherAsync(Context context, boolean force) {
+        WeatherData cached = getCached(context);
+        long now = System.currentTimeMillis();
+        if (!force && cached.updatedAt > 0 && (now - cached.updatedAt) < CACHE_TTL_MS) {
+            return;
+        }
+        if (isFetching) return;
+        isFetching = true;
+
+        final Context appCtx = context.getApplicationContext();
+        EXECUTOR.execute(() -> {
+            try {
+                double lat = Double.NaN;
+                double lon = Double.NaN;
+                String placeName = "";
+
+                // 1. Ưu tiên lấy vị trí thực tế từ điện thoại (GPS / Mạng) nếu đã cấp quyền
+                boolean hasCoarse = appCtx.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+                boolean hasFine = appCtx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+                if (hasCoarse || hasFine) {
+                    LocationManager lm = (LocationManager) appCtx.getSystemService(Context.LOCATION_SERVICE);
+                    if (lm != null) {
+                        Location best = null;
+                        for (String provider : new String[]{LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER, LocationManager.PASSIVE_PROVIDER}) {
+                            try {
+                                Location loc = lm.getLastKnownLocation(provider);
+                                if (loc != null && (best == null || loc.getTime() > best.getTime())) {
+                                    best = loc;
+                                }
+                            } catch (Exception ignored) {}
+                        }
+                        if (best != null) {
+                            lat = best.getLatitude();
+                            lon = best.getLongitude();
+                            placeName = reverseGeocodeName(appCtx, lat, lon);
+                        }
+                    }
+                }
+
+                // 2. Nếu chưa có GPS, lấy vị trí tương đối qua IP (không cần API key)
+                if (Double.isNaN(lat) || Double.isNaN(lon)) {
+                    try {
+                        String ipJson = httpGet("https://ipwho.is/");
+                        if (ipJson != null) {
+                            JSONObject obj = new JSONObject(ipJson);
+                            if (obj.optBoolean("success", false)) {
+                                lat = obj.optDouble("latitude", Double.NaN);
+                                lon = obj.optDouble("longitude", Double.NaN);
+                                placeName = obj.optString("city", "");
+                            }
+                        }
+                    } catch (Exception ignored) {}
+                }
+
+                // 3. Nếu vẫn không lấy được tọa độ, dùng vị trí đã lưu lần trước hoặc mặc định TP.HCM
+                SharedPreferences sp = appCtx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                if (Double.isNaN(lat) || Double.isNaN(lon)) {
+                    lat = Double.longBitsToDouble(sp.getLong("lastLat", Double.doubleToLongBits(10.8231)));
+                    lon = Double.longBitsToDouble(sp.getLong("lastLon", Double.doubleToLongBits(106.6297)));
+                    if (placeName.isEmpty()) {
+                        placeName = sp.getString("locationName", "Việt Nam");
+                    }
+                } else {
+                    sp.edit()
+                        .putLong("lastLat", Double.doubleToLongBits(lat))
+                        .putLong("lastLon", Double.doubleToLongBits(lon))
+                        .apply();
+                }
+
+                // 4. Gọi Open-Meteo lấy thời tiết hiện tại (Miễn phí, không cần API key)
+                String weatherUrl = String.format(
+                    Locale.US,
+                    "https://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f&current=temperature_2m,relative_humidity_2m,is_day,weather_code&timezone=Asia%%2FHo_Chi_Minh",
+                    lat, lon
+                );
+                String wJson = httpGet(weatherUrl);
+                if (wJson != null) {
+                    JSONObject root = new JSONObject(wJson);
+                    JSONObject cur = root.optJSONObject("current");
+                    if (cur != null) {
+                        int temp = (int) Math.round(cur.optDouble("temperature_2m", 30.0));
+                        int hum = cur.optInt("relative_humidity_2m", 0);
+                        int isDay = cur.optInt("is_day", 1);
+                        int wCode = cur.optInt("weather_code", 1);
+
+                        String[] mapped = mapWmoCode(wCode, isDay == 1);
+                        sp.edit()
+                            .putString("icon", mapped[0])
+                            .putString("condition", mapped[1])
+                            .putString("tempText", temp + "°C")
+                            .putString("shortTemp", temp + "°")
+                            .putInt("humidity", hum)
+                            .putString("locationName", placeName.isEmpty() ? "Việt Nam" : placeName)
+                            .putLong("updatedAt", System.currentTimeMillis())
+                            .apply();
+
+                        // Cập nhật ngay toàn bộ Widget sau khi lấy xong thời tiết
+                        LichVietWidgetProvider.refreshAllWidgetsOnlyUI(appCtx);
+                    }
+                }
+            } catch (Exception ignored) {
+            } finally {
+                isFetching = false;
+            }
+        });
+    }
+
+    private static String reverseGeocodeName(Context ctx, double lat, double lon) {
+        try {
+            Geocoder geocoder = new Geocoder(ctx, new Locale("vi", "VN"));
+            List<Address> list = geocoder.getFromLocation(lat, lon, 1);
+            if (list != null && !list.isEmpty()) {
+                Address a = list.get(0);
+                if (a.getSubLocality() != null && !a.getSubLocality().isEmpty()) return a.getSubLocality();
+                if (a.getLocality() != null && !a.getLocality().isEmpty()) return a.getLocality();
+                if (a.getSubAdminArea() != null && !a.getSubAdminArea().isEmpty()) return a.getSubAdminArea();
+                if (a.getAdminArea() != null && !a.getAdminArea().isEmpty()) return a.getAdminArea();
+            }
+        } catch (Exception ignored) {}
+        return "";
+    }
+
+    private static String httpGet(String urlStr) {
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL(urlStr);
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(8000);
+            conn.setRequestProperty("User-Agent", "LichVietAndroid/1.0");
+            if (conn.getResponseCode() == 200) {
+                BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = br.readLine()) != null) sb.append(line);
+                br.close();
+                return sb.toString();
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+        return null;
+    }
+
+    private static String[] mapWmoCode(int code, boolean isDay) {
+        if (code == 0) return new String[]{isDay ? "☀️" : "🌙", isDay ? "Trời nắng quang" : "Trời quang"};
+        if (code == 1) return new String[]{isDay ? "🌤️" : "🌙", "Ít mây"};
+        if (code == 2) return new String[]{isDay ? "⛅" : "☁️", "Có mây"};
+        if (code == 3) return new String[]{"☁️", "Nhiều mây"};
+        if (code == 45 || code == 48) return new String[]{"🌫️", "Có sương mù"};
+        if (code >= 51 && code <= 57) return new String[]{"🌦️", "Mưa phùn nhẹ"};
+        if (code == 61 || code == 80) return new String[]{"🌦️", "Mưa rào nhẹ"};
+        if (code == 63 || code == 81) return new String[]{"🌧️", "Trời có mưa"};
+        if (code == 65 || code == 82) return new String[]{"🌧️", "Mưa to"};
+        if (code >= 95) return new String[]{"⛈️", "Mưa dông"};
+        return new String[]{isDay ? "⛅" : "☁️", "Có mây"};
+    }
+}
+`;
+
+fs.writeFileSync(path.join(javaDir, 'WeatherHelper.java'), weatherHelperJava, 'utf8');
+
+// =========================================================================
+// 5. THUẬT TOÁN LỊCH ÂM VIỆT NAM (UTC+7)
 // =========================================================================
 const lunarCalcJava = `package com.lichviet.vannien;
 
@@ -990,8 +1160,9 @@ public class VietnameseLunarCalc {
 
 fs.writeFileSync(path.join(javaDir, 'VietnameseLunarCalc.java'), lunarCalcJava, 'utf8');
 
+
 // =========================================================================
-// 5. LỚP CƠ SỞ & 5 PROVIDER CHO 5 STYLE WIDGET ĐỘC LẬP
+// 6. BASE PROVIDER & 5 PROVIDERS (CẢ 5 STYLE ĐỒNG BỘ MẪU TRONG SUỐT + THỜI TIẾT)
 // =========================================================================
 const baseProviderJava = `package com.lichviet.vannien;
 
@@ -999,10 +1170,8 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Build;
 import android.widget.RemoteViews;
 
@@ -1018,15 +1187,18 @@ public abstract class BaseLichVietWidgetProvider extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         VietnameseLunarCalc.DayInfo info = VietnameseLunarCalc.getTodayVietnam();
+        WeatherHelper.WeatherData weather = WeatherHelper.getCached(context);
         for (int appWidgetId : appWidgetIds) {
-            updateWidgetForStyle(context, appWidgetManager, appWidgetId, getStyleIndex(), info);
+            updateWidgetForStyle(context, appWidgetManager, appWidgetId, getStyleIndex(), info, weather);
         }
+        WeatherHelper.refreshWeatherAsync(context, false);
         scheduleMidnightAlarm(context);
     }
 
     @Override
     public void onEnabled(Context context) {
         super.onEnabled(context);
+        WeatherHelper.refreshWeatherAsync(context, true);
         scheduleMidnightAlarm(context);
     }
 
@@ -1045,76 +1217,55 @@ public abstract class BaseLichVietWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    public static void updateWidgetForStyle(Context context, AppWidgetManager appWidgetManager, int appWidgetId, int styleIndex, VietnameseLunarCalc.DayInfo info) {
-        RemoteViews views;
+    public static void updateWidgetForStyle(
+            Context context,
+            AppWidgetManager appWidgetManager,
+            int appWidgetId,
+            int styleIndex,
+            VietnameseLunarCalc.DayInfo info,
+            WeatherHelper.WeatherData weather
+    ) {
+        int layoutRes = R.layout.lich_viet_widget;
+        if (styleIndex == 2) layoutRes = R.layout.lich_viet_widget_bloc;
+        else if (styleIndex == 3) layoutRes = R.layout.lich_viet_widget_light;
+        else if (styleIndex == 4) layoutRes = R.layout.lich_viet_widget_imperial;
+        else if (styleIndex == 5) layoutRes = R.layout.lich_viet_widget_minimal;
+
+        RemoteViews views = new RemoteViews(context.getPackageName(), layoutRes);
         String leapSuffix = info.isLeap ? "N" : "";
         String lunarPair = String.format(Locale.US, "%02d/%02d%s", info.lunarDay, info.lunarMonth, leapSuffix);
+        String statusStr = info.isHoliday ? info.highlightLine : (info.isHoangDao ? "Hoàng Đạo" : "Hắc Đạo");
 
-        if (styleIndex == 2) {
-            // STYLE 2: Blốc Lịch Truyền Thống (2x2)
-            views = new RemoteViews(context.getPackageName(), R.layout.lich_viet_widget_bloc);
-            views.setTextViewText(R.id.tv_bloc_month_year, String.format(Locale.US, "THÁNG %02d • %d", info.solarMonth, info.solarYear));
-            views.setTextViewText(R.id.tv_bloc_solar_day, String.format(Locale.US, "%02d", info.solarDay));
-            views.setTextColor(R.id.tv_bloc_solar_day, info.isSunday ? Color.parseColor("#DC2626") : Color.parseColor("#B91C1C"));
-            views.setTextViewText(R.id.tv_bloc_weekday, info.weekdayName);
-            views.setTextViewText(R.id.tv_bloc_lunar, lunarPair + " ÂL • " + info.dayCanChiShort);
-        } else if (styleIndex == 3) {
-            // STYLE 3: Kính Sáng Hiện Đại + Đồng hồ số
-            views = new RemoteViews(context.getPackageName(), R.layout.lich_viet_widget_light);
+        String tempBadge = (weather.tempText != null && !weather.tempText.isEmpty())
+            ? (weather.icon + " " + weather.tempText)
+            : "⛅ --°C";
+
+        views.setTextViewText(R.id.tv_temp_badge, tempBadge);
+
+        if (styleIndex == 4) {
             views.setTextViewText(
-                R.id.tv_light_solar,
-                String.format(Locale.US, "%s, %02d/%02d/%d", info.weekdayTitle, info.solarDay, info.solarMonth, info.solarYear)
+                R.id.tv_solar_line,
+                String.format(Locale.US, "%s, %02d/%02d/%d", info.weekdayName, info.solarDay, info.solarMonth, info.solarYear)
             );
-            views.setTextViewText(R.id.tv_light_lunar_pill, "🌙 " + lunarPair + " Âm lịch");
-            views.setTextViewText(R.id.tv_light_canchi, info.dayCanChiShort + " • " + info.yearCanChiShort);
-            if (info.isHoliday) {
-                views.setTextViewText(R.id.tv_light_status, "🏮 " + info.highlightLine);
-                views.setTextColor(R.id.tv_light_status, Color.parseColor("#B91C1C"));
-            } else if (info.isHoangDao) {
-                views.setTextViewText(R.id.tv_light_status, "✨ Ngày Hoàng Đạo");
-                views.setTextColor(R.id.tv_light_status, Color.parseColor("#15803D"));
-            } else {
-                views.setTextViewText(R.id.tv_light_status, "Ngày Hắc Đạo");
-                views.setTextColor(R.id.tv_light_status, Color.parseColor("#64748B"));
-            }
-        } else if (styleIndex == 4) {
-            // STYLE 4: Sơn Mài Đỏ Vàng Tết & Lễ Hội
-            views = new RemoteViews(context.getPackageName(), R.layout.lich_viet_widget_imperial);
-            views.setTextViewText(R.id.tv_imp_month, String.format(Locale.US, "THÁNG %02d", info.solarMonth));
-            views.setTextViewText(R.id.tv_imp_day, String.format(Locale.US, "%02d", info.solarDay));
-            views.setTextViewText(R.id.tv_imp_weekday, info.weekdayName);
             views.setTextViewText(
-                R.id.tv_imp_lunar,
-                String.format(Locale.US, "🏮 %02d Tháng %02d%s ÂL", info.lunarDay, info.lunarMonth, leapSuffix)
+                R.id.tv_lunar_line,
+                "Âm: " + lunarPair + " (" + info.dayCanChiShort + ") • " + statusStr
             );
-            views.setTextViewText(R.id.tv_imp_canchi, "Ngày " + info.dayCanChiShort + " • Năm " + info.yearCanChiShort);
-            views.setTextViewText(R.id.tv_imp_event, (info.isHoliday ? "🎊 " : "✨ ") + info.highlightLine);
-        } else if (styleIndex == 5) {
-            // STYLE 5: Tối Giản Trong Suốt Hoàn Toàn (Không khung nền)
-            views = new RemoteViews(context.getPackageName(), R.layout.lich_viet_widget_minimal);
+        } else {
             views.setTextViewText(
-                R.id.tv_min_solar,
+                R.id.tv_solar_line,
                 String.format(Locale.US, "%s, %02d THÁNG %02d, %d", info.weekdayName, info.solarDay, info.solarMonth, info.solarYear)
             );
             views.setTextViewText(
-                R.id.tv_min_lunar,
-                "Âm lịch: " + lunarPair + " (" + info.dayCanChiShort + ") • " + (info.isHoliday ? info.highlightLine : (info.isHoangDao ? "Hoàng Đạo" : "Hắc Đạo"))
+                R.id.tv_lunar_line,
+                "Âm lịch: " + lunarPair + " (" + info.dayCanChiShort + ") • " + statusStr
             );
-        } else {
-            // STYLE 1: Kính Tối Trong Suốt + Danh ngôn (Giống mẫu)
-            views = new RemoteViews(context.getPackageName(), R.layout.lich_viet_widget);
-            views.setTextViewText(R.id.tv_weekday, info.weekdayName);
-            views.setTextColor(R.id.tv_weekday, info.isSunday ? Color.parseColor("#F87171") : Color.parseColor("#4ADE80"));
-            views.setTextViewText(R.id.tv_solar_day_month, String.format(Locale.US, "%d - %d", info.solarDay, info.solarMonth));
-            views.setTextViewText(R.id.tv_lunar_day_month, String.format(Locale.US, "%d - %d%s", info.lunarDay, info.lunarMonth, leapSuffix));
-            views.setTextViewText(R.id.tv_solar_year, String.valueOf(info.solarYear));
-            views.setTextViewText(R.id.tv_daily_quote, info.quote);
-            views.setTextViewText(R.id.tv_main_highlight, info.highlightLine);
-            views.setTextColor(
-                R.id.tv_main_highlight,
-                (info.isHoliday || info.isHoangDao) ? Color.parseColor("#FACC15") : Color.parseColor("#FCA5A5")
-            );
-            views.setTextViewText(R.id.tv_canchi_detail, info.canChiLine);
+        }
+
+        views.setTextViewText(R.id.tv_weather_detail, weather.getDetailWithHumidity());
+
+        if (styleIndex == 5) {
+            views.setTextViewText(R.id.tv_quote_line, info.quote);
         }
 
         Intent launchIntent = new Intent(context, MainActivity.class);
@@ -1171,8 +1322,14 @@ public class LichVietWidgetProvider extends BaseLichVietWidgetProvider {
     protected int getStyleIndex() { return 1; }
 
     public static void refreshAllWidgets(Context context) {
+        refreshAllWidgetsOnlyUI(context);
+        WeatherHelper.refreshWeatherAsync(context, false);
+    }
+
+    public static void refreshAllWidgetsOnlyUI(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         VietnameseLunarCalc.DayInfo info = VietnameseLunarCalc.getTodayVietnam();
+        WeatherHelper.WeatherData weather = WeatherHelper.getCached(context);
         Class<?>[] providers = new Class<?>[]{
             LichVietWidgetProvider.class,
             LichVietBlocWidgetProvider.class,
@@ -1184,7 +1341,7 @@ public class LichVietWidgetProvider extends BaseLichVietWidgetProvider {
             int[] ids = manager.getAppWidgetIds(new ComponentName(context, providers[i]));
             if (ids != null) {
                 for (int id : ids) {
-                    updateWidgetForStyle(context, manager, id, i + 1, info);
+                    updateWidgetForStyle(context, manager, id, i + 1, info, weather);
                 }
             }
         }
@@ -1228,16 +1385,23 @@ fs.writeFileSync(path.join(javaDir, 'LichVietImperialWidgetProvider.java'), prov
 fs.writeFileSync(path.join(javaDir, 'LichVietMinimalWidgetProvider.java'), provider5Java, 'utf8');
 
 // =========================================================================
-// 6. ĐĂNG KÝ CẢ 5 RECEIVER VÀO ANDROIDMANIFEST.XML
+// 7. ANDROIDMANIFEST.XML + MAINACTIVITY.JAVA
 // =========================================================================
 const manifestPath = path.join(androidMain, 'AndroidManifest.xml');
 let manifest = fs.readFileSync(manifestPath, 'utf8');
 
-if (!manifest.includes('RECEIVE_BOOT_COMPLETED')) {
-  manifest = manifest.replace(
-    '<application',
-    '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n\n    <application'
-  );
+const neededPerms = [
+  'android.permission.RECEIVE_BOOT_COMPLETED',
+  'android.permission.ACCESS_NETWORK_STATE',
+  'android.permission.ACCESS_COARSE_LOCATION'
+];
+for (const perm of neededPerms) {
+  if (!manifest.includes(perm)) {
+    manifest = manifest.replace(
+      '<application',
+      `    <uses-permission android:name="${perm}" />\n\n    <application`
+    );
+  }
 }
 
 const makeReceiverXml = (clsName, label, xmlRes) => `
@@ -1260,11 +1424,11 @@ const makeReceiverXml = (clsName, label, xmlRes) => `
         </receiver>`;
 
 const allReceiversXml = [
-  makeReceiverXml('LichVietWidgetProvider', '1. Lịch Việt • Kính Tối Danh Ngôn (4x2)', 'lich_viet_widget_info'),
-  makeReceiverXml('LichVietBlocWidgetProvider', '2. Lịch Việt • Lịch Blốc Truyền Thống (2x2)', 'lich_viet_widget_bloc_info'),
-  makeReceiverXml('LichVietLightWidgetProvider', '3. Lịch Việt • Kính Sáng &amp; Đồng Hồ (4x1)', 'lich_viet_widget_light_info'),
-  makeReceiverXml('LichVietImperialWidgetProvider', '4. Lịch Việt • Đỏ Vàng Lễ Tết (4x2)', 'lich_viet_widget_imperial_info'),
-  makeReceiverXml('LichVietMinimalWidgetProvider', '5. Lịch Việt • Tối Giản Trong Suốt (4x1)', 'lich_viet_widget_minimal_info')
+  makeReceiverXml('LichVietWidgetProvider', '1. Trong Suốt Chuẩn • Thời Tiết', 'lich_viet_widget_info'),
+  makeReceiverXml('LichVietBlocWidgetProvider', '2. Trong Suốt Vàng Kim • Gold Glow', 'lich_viet_widget_bloc_info'),
+  makeReceiverXml('LichVietLightWidgetProvider', '3. Trong Suốt Xanh Ngọc • Cyan Glow', 'lich_viet_widget_light_info'),
+  makeReceiverXml('LichVietImperialWidgetProvider', '4. Trong Suốt 2 Cột Gọn Ngang', 'lich_viet_widget_imperial_info'),
+  makeReceiverXml('LichVietMinimalWidgetProvider', '5. Trong Suốt + Danh Ngôn VN', 'lich_viet_widget_minimal_info')
 ].join('\n');
 
 if (!manifest.includes('LichVietBlocWidgetProvider')) {
@@ -1275,19 +1439,42 @@ fs.writeFileSync(manifestPath, manifest, 'utf8');
 
 const mainActPath = path.join(javaDir, 'MainActivity.java');
 if (fs.existsSync(mainActPath)) {
-  let mainAct = fs.readFileSync(mainActPath, 'utf8');
-  if (!mainAct.includes('refreshAllWidgets')) {
-    mainAct = mainAct.replace(
-      'public class MainActivity extends BridgeActivity {}',
-      `public class MainActivity extends BridgeActivity {
+  const mainActCode = `package com.lichviet.vannien;
+
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, 2026);
+            }
+        }
+    }
+
     @Override
     public void onResume() {
         super.onResume();
-        LichVietWidgetProvider.refreshAllWidgets(this);
+        LichVietWidgetProvider.refreshAllWidgetsOnlyUI(this);
+        WeatherHelper.refreshWeatherAsync(this, true);
     }
-}`
-    );
-    fs.writeFileSync(mainActPath, mainAct, 'utf8');
-  }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 2026) {
+            WeatherHelper.refreshWeatherAsync(this, true);
+        }
+    }
 }
-console.log('✅ Đã tích hợp đầy đủ 5 kiểu Style Widget Lịch Việt!');
+`;
+  fs.writeFileSync(mainActPath, mainActCode, 'utf8');
+}
+
+console.log('✅ Đã đồng bộ cả 5 kiểu Widget sang mẫu nền trong suốt hoàn toàn + 5 hiệu ứng riêng!');
